@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #800020;
+    --red-dark: #5c0017;
+    --red-mid: #9a0025;
+    --beige: #FFFFE3;
+    --beige-light: #FFFFF0;
+    --gold: #D4AF37;
+    --gold-light: #e8c94e;
+    --gold-dark: #9a7d1a;
+    --green: #0B6623;
+    --ink: #1a000a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #4a0012;
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--beige);
+  }
+
+  /* ── BAMBOO MAT TEXTURE ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 18px auto;
+    background-color: var(--red);
+    background-image:
+      /* vertical bamboo stripes */
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 11px,
+        rgba(0,0,0,0.08) 11px,
+        rgba(0,0,0,0.08) 12px,
+        transparent 12px,
+        transparent 22px,
+        rgba(255,255,255,0.04) 22px,
+        rgba(255,255,255,0.04) 23px
+      ),
+      /* horizontal weave lines */
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 9px,
+        rgba(0,0,0,0.06) 9px,
+        rgba(0,0,0,0.06) 10px
+      ),
+      /* subtle noise grain */
+      radial-gradient(ellipse at 20% 50%, rgba(120,40,10,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(60,10,10,0.4) 0%, transparent 55%);
+    position: relative;
+    overflow: hidden;
+    padding: 14mm 14mm 10mm;
+    page-break-after: always;
+  }
+
+  /* gold border frame */
+  .page::before {
+    content: '';
+    position: absolute;
+    inset: 7mm;
+    border: 1.5px solid var(--gold);
+    pointer-events: none;
+    box-shadow: inset 0 0 0 4px rgba(201,164,65,0.12), 0 0 0 1px rgba(201,164,65,0.18);
+  }
+  .page::after {
+    content: '';
+    position: absolute;
+    inset: 9.5mm;
+    border: 0.5px solid rgba(201,164,65,0.4);
+    pointer-events: none;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0;
+  }
+  .cover-ornament {
+    font-size: 28px;
+    color: var(--gold);
+    letter-spacing: 8px;
+    margin-bottom: 6mm;
+    opacity: 0.8;
+  }
+  .cover-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 38px;
+    color: #FFFFE3;
+    letter-spacing: 4px;
+    line-height: 1.2;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.5);
+    margin-bottom: 4mm;
+  }
+  .cover-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 6px;
+    margin-bottom: 12mm;
+    opacity: 0.9;
+  }
+  .cover-divider {
+    width: 80mm;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 12mm;
+  }
+  .cover-tagline {
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    color: var(--beige);
+    opacity: 0.7;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .cover-seal {
+    width: 55mm;
+    height: 55mm;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    margin: 10mm auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+  }
+  .cover-seal::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 0.5px solid rgba(201,164,65,0.5);
+    border-radius: 50%;
+  }
+  .cover-seal-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .cover-seal-year {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 20px;
+    color: var(--gold);
+    margin: 2px 0;
+  }
+  .cover-bottom {
+    position: absolute;
+    bottom: 20mm;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    opacity: 0.6;
+    text-transform: uppercase;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 22px;
+    color: var(--gold);
+    text-align: center;
+    letter-spacing: 5px;
+    margin-bottom: 2mm;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.4);
+  }
+  .section-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: var(--beige);
+    text-align: center;
+    letter-spacing: 3px;
+    opacity: 0.7;
+    margin-bottom: 5mm;
+    text-transform: uppercase;
+  }
+  .section-rule {
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    margin-bottom: 7mm;
+  }
+  .section-rule::before,
+  .section-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .rule-diamond {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ── MENU ITEM ── */
+  .item {
+    margin-bottom: 5.5mm;
+    position: relative;
+  }
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.8mm;
+  }
+  .item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--beige-light);
+    letter-spacing: 0.5px;
+  }
+  .item-name.bestseller {
+    color: var(--gold-light);
+  }
+  .item-price {
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    white-space: nowrap;
+    margin-left: 3mm;
+  }
+  .item-dots {
+    flex: 1;
+    border-bottom: 1px dotted rgba(201,164,65,0.25);
+    margin: 0 2mm 2px;
+  }
+  .item-desc {
+    font-family: 'EB Garamond', serif;
+    font-size: 11.5px;
+    color: var(--beige);
+    opacity: 0.75;
+    line-height: 1.45;
+    font-style: italic;
+    padding-left: 0;
+  }
+  .bestseller-badge {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 9px;
+    font-style: italic;
+    color: #FFFFE3;
+    background: var(--green);
+    padding: 1px 5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-left: 5px;
+    vertical-align: middle;
+    border-radius: 1px;
+  }
+  .item-history {
+    margin-top: 1.5mm;
+    padding: 2mm 3mm;
+    border-left: 2px solid var(--gold);
+    background: rgba(201,164,65,0.06);
+    font-family: 'EB Garamond', serif;
+    font-size: 10.5px;
+    color: var(--beige);
+    opacity: 0.7;
+    line-height: 1.5;
+  }
+  .item-history strong {
+    color: var(--gold-light);
+    font-style: normal;
+    font-weight: 600;
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .dietary {
+    font-size: 9px;
+    color: var(--gold);
+    font-style: normal;
+    margin-left: 4px;
+    opacity: 0.8;
+  }
+
+  /* ── COLUMN LAYOUT ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8mm;
+  }
+  .col-divider {
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(201,164,65,0.3), transparent);
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+  }
+
+  /* ── DRINK ITEM ── */
+  .drink-item {
+    margin-bottom: 4mm;
+    text-align: center;
+  }
+  .drink-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--beige-light);
+  }
+  .drink-desc {
+    font-size: 10.5px;
+    font-style: italic;
+    color: var(--beige);
+    opacity: 0.7;
+    line-height: 1.4;
+  }
+  .drink-price {
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 0.5mm;
+  }
+
+  /* beverages 2-col */
+  .drinks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm 8mm;
+  }
+
+  /* ── PAGE FOOTER ── */
+  .page-footer {
+    position: absolute;
+    bottom: 12mm;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 8.5px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    opacity: 0.45;
+    text-transform: uppercase;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .footer-ornament {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    opacity: 0.4;
+    margin-bottom: 1mm;
+  }
+
+  /* category sub-label on drink pages */
+  .cat-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    text-align: center;
+    margin: 4mm 0 2mm;
+    font-style: italic;
+  }
+  .cat-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,164,65,0.3), transparent);
+    margin-bottom: 4mm;
+  }
+
+  /* content area - sits inside double border */
+  .content {
+    position: relative;
+    padding-top: 4mm;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: none; }
+    .page {
+      margin: 0;
+      width: 210mm;
+      height: 297mm;
+      page-break-after: always;
+      box-shadow: none;
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* allergies note */
+  .allergen-note {
+    font-size: 8.5px;
+    color: var(--beige);
+    opacity: 0.5;
+    text-align: center;
+    letter-spacing: 0.5px;
+    margin-top: 4mm;
+    font-style: italic;
+  }
+
+  /* veg / non-veg dot */
+  .veg { color: #5db85d; }
+  .non-veg { color: #d84040; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     COVER PAGE
+═══════════════════════════════════════ -->
+<div class="page cover">
+  <div class="content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240mm;">
+    <div class="cover-ornament">❧ ✦ ❧</div>
+    <div class="cover-name">XAO</div>
+    <div class="cover-sub">Asian Craft Kitchen</div>
+    <div class="cover-divider"></div>
+    <div class="cover-seal">
+      <div class="cover-seal-text">Est.</div>
+      <div class="cover-seal-year">2024</div>
+      <div class="cover-seal-text" style="font-size:9px;letter-spacing:2px;">Pune</div>
+    </div>
+    <div class="cover-divider" style="margin-top:10mm;"></div>
+    <div class="cover-tagline">From Sichuan to Seoul · Hanoi to Hokkaido</div>
+  </div>
+  <div class="page-footer">
+    <span class="footer-ornament">✦</span>
+    Please inform your server of any dietary requirements or allergies
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STARTERS — PAGE 1
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="section-title">Starters</div>
+    <div class="section-sub">Small fires to wake the palate</div>
+    <div class="section-rule"><div class="rule-diamond"></div></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name bestseller">
+          Chicken Karaage
+          <span class="bestseller-badge">★ Bestseller</span>
+          <span class="non-veg">●</span>
+        </span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 380</span>
+      </div>
+      <div class="item-desc">Japanese double-fried chicken thighs marinated in ginger, shoyu & sake. Shatteringly crisp outside, impossibly juicy within. Served with kewpie mayo and a wedge of yuzu.</div>
+      <div class="item-history"><strong>Origin & Story —</strong> Karaage traces its roots to Japan's Ōita Prefecture, where Chinese-style frying (kara = China, age = fry) was adapted into an everyday comfort food by the mid-20th century. At Xao, it became our most-reordered dish within our first week — guests have been known to order a second plate before finishing the first.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name bestseller">
+          Chicken Potstickers
+          <span class="bestseller-badge">★ Bestseller</span>
+          <span class="non-veg">●</span>
+        </span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 360</span>
+      </div>
+      <div class="item-desc">Pan-seared jiaozi filled with minced chicken, napa cabbage, ginger & spring onion. Pleated, seared golden on one side, steamed to silk on the other. Black vinegar dipping sauce.</div>
+      <div class="item-history"><strong>Origin & Story —</strong> The potsticker legend says a royal chef accidentally left dumplings on the stove, found them crisped to the pot — and a classic was born. These are crafted fresh daily and have been on our menu since day one, earning cult status among regulars who refuse to visit without ordering them.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Miso Butter Cornribs <span class="veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 290</span>
+      </div>
+      <div class="item-desc">Quartered corn cobs roasted until they curl like ribs, glazed in white miso, brown butter & chilli flakes. Finished with toasted sesame and micro herbs. A joy to gnaw.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Gochujang Wings <span class="non-veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 420</span>
+      </div>
+      <div class="item-desc">Crispy chicken wings coated in a fiery-sweet gochujang glaze with garlic, honey & rice wine vinegar. Scattered with sesame seeds and scallion rings. Heat level: respectfully bold.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Crispy Shrimp Rangoon <span class="non-veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 370</span>
+      </div>
+      <div class="item-desc">Wonton wrappers filled with cream cheese, sweet shrimp, scallion & white pepper — fried to a golden crisp. Served with a sweet chilli dipping sauce. Guilty pleasure, no apologies.</div>
+    </div>
+
+    <div class="allergen-note">● Red = Non-Vegetarian &nbsp;|&nbsp; ● Green = Vegetarian &nbsp;|&nbsp; (o) = Option Available &nbsp;|&nbsp; Please inform us of allergies before ordering.</div>
+  </div>
+  <div class="page-footer"><span class="footer-ornament">✦</span>Starters · Page 1 of 2</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STARTERS — PAGE 2 (Small Plates)
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="section-title">Small Plates</div>
+    <div class="section-sub">Share, or keep them all to yourself</div>
+    <div class="section-rule"><div class="rule-diamond"></div></div>
+
+    <div class="two-col" style="position:relative;">
+      <div>
+        <div class="item">
+          <div class="item-header">
+            <span class="item-name">Chicken Bao <span class="non-veg">●</span></span>
+            <span class="item-dots"></span>
+            <span class="item-price">₹ 280</span>
+          </div>
+          <div class="item-desc">Pillowy steamed bao cradling crispy fried chicken, pickled daikon, hoisin & sriracha mayo. Two per serving.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-name">Pork Belly Bao <span class="non-veg">●</span></span>
+            <span class="item-dots"></span>
+            <span class="item-price">₹ 310</span>
+          </div>
+          <div class="item-desc">Slow-braised pork belly, cucumber ribbons, hoisin, crushed peanuts. Melts before you can close the bun.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-name">Gimbap <span class="non-veg">●</span></span>
+            <span class="item-dots"></span>
+            <span class="item-price">₹ 320</span>
+          </div>
+          <div class="item-desc">Korean rice rolls wrapped in seaweed, filled with seasoned beef, pickled radish, egg & spinach. Six slices.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-name">Tempura Gimbap <span class="veg">●</span></span>
+            <span class="item-dots"></span>
+            <span class="item-price">₹ 300</span>
+          </div>
+          <div class="item-desc">Classic gimbap, battered in a gossamer tempura coat and flash-fried. Served with spicy gochujang dip.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="item">
+          <div class="item-header">
+            <span class="item-name">Katsu Eggplant &amp; Lotus Chips <span class="veg">●</span></span>
+            <span class="item-dots"></span>
+            <span class="item-price">₹ 290</span>
+          </div>
+          <div class="item-desc">Panko-crusted eggplant katsu alongside crispy lotus root chips, tonkatsu sauce & Japanese mayo.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-name">Summer Rolls <span class="veg">●</span></span>
+            <span class="item-dots"></span>
+            <span class="item-price">₹ 260</span>
+          </div>
+          <div class="item-desc">Rice paper rolls stuffed with vermicelli, tofu, mango, avocado & fresh herbs. Peanut dipping sauce.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-name">Sticky Pork Ribs <span class="non-veg">●</span></span>
+            <span class="item-dots"></span>
+            <span class="item-price">₹ 450</span>
+          </div>
+          <div class="item-desc">Slow-braised baby back ribs lacquered in a five-spice, soy & honey glaze. Fall-off-the-bone tender.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-name">Pork Jiaozi <span class="non-veg">●</span></span>
+            <span class="item-dots"></span>
+            <span class="item-price">₹ 330</span>
+          </div>
+          <div class="item-desc">Steamed pork & cabbage dumplings, delicate and plump. Chinkiang vinegar & chilli oil on the side.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><span class="footer-ornament">✦</span>Starters & Small Plates · Page 2 of 2</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MAINS — PAGE 1
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="section-title">Mains</div>
+    <div class="section-sub">The heart of the table</div>
+    <div class="section-rule"><div class="rule-diamond"></div></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name bestseller">
+          Hainanese Chicken Rice
+          <span class="bestseller-badge">★ Bestseller</span>
+          <span class="non-veg">●</span>
+        </span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 480</span>
+      </div>
+      <div class="item-desc">Poached free-range chicken, silky with ginger and pandan, resting on fragrant rice cooked in the same golden broth. Served with three sauces: ginger-scallion oil, dark soy, chilli paste.</div>
+      <div class="item-history"><strong>Origin & Story —</strong> Hainanese Chicken Rice is Singapore's unofficial national dish, brought by Hainanese immigrants in the early 1900s who adapted their home-style boiling chicken to suit local tastes. The genius lies in simplicity — every element exists to honour the bird. At Xao, this dish outsells everything on the menu and was the very first recipe our chef developed before we opened our doors.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name bestseller">
+          Indo Peanut Udon
+          <span class="bestseller-badge">★ Bestseller</span>
+          <span class="veg">●</span> <span style="font-size:9px;color:var(--gold);font-style:italic;">(o)</span>
+        </span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 420</span>
+      </div>
+      <div class="item-desc">Thick Japanese udon noodles tossed in a rich Indonesian-style peanut sauce with galangal, lemongrass & kecap manis. Topped with crispy shallots, cucumber and a soft-boiled egg.</div>
+      <div class="item-history"><strong>Origin & Story —</strong> A dish born at the crossroads of two cuisines — Japan's bouncy udon and Indonesia's beloved peanut-forward cooking. Our chef dreamed this up during a late-night experiment and served it at a staff meal. By the next morning, it was on the menu. It's been our most Instagrammed dish ever since.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Five Spice Braised Pork Belly on Rice <span class="non-veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 510</span>
+      </div>
+      <div class="item-desc">Lu rou fan — Taiwanese-style melting pork belly slow-braised in five-spice, soy, Shaoxing wine & rice wine. Served over steamed white rice with pickled mustard greens and a tea-marbled egg.</div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span class="footer-ornament">✦</span>Mains · Page 1 of 3</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MAINS — PAGE 2
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="section-title">Mains</div>
+    <div class="section-sub">continued</div>
+    <div class="section-rule"><div class="rule-diamond"></div></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Tteokbokki Rabokki <span class="veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 440</span>
+      </div>
+      <div class="item-desc">Korean rice cakes and ramen noodles simmered together in a bold gochujang-anchovy broth. Finished with a sheet of fish cake, boiled egg and a scattering of sesame. Fiery and satisfying.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Bibimbap <span class="veg">●</span> <span style="font-size:9px;color:var(--gold);font-style:italic;">(o)</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 430</span>
+      </div>
+      <div class="item-desc">Stone-pot Korean mixed rice — sizzling rice crust at the base, topped with seasoned namul vegetables, pickled kimchi, bulgogi beef (optional), a fried egg and gochujang sauce. Mix it all together.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Chicken Adobo <span class="non-veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 460</span>
+      </div>
+      <div class="item-desc">Filipino chicken braised long and slow in coconut vinegar, soy, bay leaves and black pepper until deeply savoury and sticky. Served over garlic fried rice with a fresh tomato salad.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Prawn Laksa Curry & Noodles <span class="non-veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 520</span>
+      </div>
+      <div class="item-desc">Coconut milk laksa broth spiced with lemongrass, galangal and dried shrimp paste. Plump prawns, vermicelli and rice noodles, bean sprouts, tofu puffs and a hard-boiled egg. A bowl of Penang soul.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Garlic Soy Udon <span class="veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 380</span>
+      </div>
+      <div class="item-desc">Silky thick udon noodles wok-tossed in a garlic-butter soy reduction with spring onion, nori flakes and a slow-cooked soft egg. Simple. Deeply flavoured. Always hits.</div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span class="footer-ornament">✦</span>Mains · Page 2 of 3</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MAINS — PAGE 3 (incl. Burgers)
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="section-title">Mains</div>
+    <div class="section-sub">Curries, noodles & sandwiches</div>
+    <div class="section-rule"><div class="rule-diamond"></div></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Thai Green Curry & Rice <span class="veg">●</span> <span style="font-size:9px;color:var(--gold);font-style:italic;">(o)</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 450</span>
+      </div>
+      <div class="item-desc">Aromatic green curry paste simmered in coconut cream with Thai aubergine, bamboo shoots, kaffir lime and sweet basil. Served with jasmine rice. Choice of tofu, chicken or prawns.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Caramelised Braised Fish <span class="non-veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 490</span>
+      </div>
+      <div class="item-desc">Inspired by Vietnamese cá kho tộ — fish fillets slow-cooked in a clay pot with caramel, fish sauce, ginger and chilli until lacquered dark and intensely savoury. Served with steamed white rice.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Japchae <span class="veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 400</span>
+      </div>
+      <div class="item-desc">Glass noodles made from sweet potato starch, stir-fried with shiitake mushrooms, spinach, carrot, bell pepper and sesame oil. A Korean celebration dish served at every great gathering.</div>
+    </div>
+
+    <div class="cat-label">Burgers & Sandwiches</div>
+    <div class="cat-rule"></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Hot Honey Chicken Burger <span class="non-veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 440</span>
+      </div>
+      <div class="item-desc">Double-fried Nashville-style chicken thigh drenched in chilli-infused honey. Toasted brioche, coleslaw, bread-and-butter pickles, sriracha mayo. Served with shoestring fries.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Bulgogi Pork Quarter Pounder <span class="non-veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 460</span>
+      </div>
+      <div class="item-desc">Korean bulgogi-marinated pork patty with gochujang mayo, caramelised onions, shredded nori and cheese in a sesame brioche bun. Served with seasoned fries.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Gochujang Mushroom Banh Mi <span class="veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 390</span>
+      </div>
+      <div class="item-desc">A Vietnamese-Korean mashup — crispy baguette piled with gochujang-glazed oyster mushrooms, pickled daikon & carrot, jalapeños, coriander and sesame mayo.</div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span class="footer-ornament">✦</span>Mains · Page 3 of 3</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SALADS — 1 PAGE
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="section-title">Salads</div>
+    <div class="section-sub">Bright, bold, and unapologetically fresh</div>
+    <div class="section-rule"><div class="rule-diamond"></div></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Som Tam Salad <span class="veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 320</span>
+      </div>
+      <div class="item-desc">Thailand's most beloved salad — shredded green papaya pounded in a mortar with cherry tomatoes, long beans, toasted peanuts, dried shrimp, chilli and lime. Sour, spicy, crunchy, addictive. <br><span style="font-size:10px;opacity:0.6;font-style:normal;">Available mild / medium / hot.</span></div>
+    </div>
+
+    <div class="item" style="margin-top:8mm;">
+      <div class="item-header">
+        <span class="item-name">Vietnamese Shrimp Salad <span class="non-veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 380</span>
+      </div>
+      <div class="item-desc">Grilled tiger prawns over a bed of shredded cabbage, green mango, carrots, fresh mint and Vietnamese coriander. Tossed in a nuoc cham dressing — the sweet-sour-spicy fish sauce vinaigrette that defines Vietnamese cooking. Topped with crispy shallots and crushed roasted peanuts.</div>
+    </div>
+
+    <div style="margin-top:16mm;padding:5mm;border:1px solid rgba(201,164,65,0.2);text-align:center;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:12px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:2mm;">A note from our kitchen</div>
+      <div style="font-size:11px;font-style:italic;opacity:0.7;line-height:1.6;">All salads can be made vegan on request. Our greens are sourced fresh each morning from local suppliers. Dressings are made in-house and contain no artificial preservatives.</div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span class="footer-ornament">✦</span>Salads · 1 of 1</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     DESSERTS — 1 PAGE
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="section-title">Desserts</div>
+    <div class="section-sub">Sweet endings from across Asia</div>
+    <div class="section-rule"><div class="rule-diamond"></div></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name bestseller">
+          Kaya Toast
+          <span class="bestseller-badge">★ Bestseller</span>
+          <span class="veg">●</span>
+        </span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 220</span>
+      </div>
+      <div class="item-desc">Singapore's iconic breakfast-turned-dessert — thick white bread, lightly toasted and sandwiched with an obscenely generous spread of homemade pandan-coconut kaya jam and cold butter. Served with two slow-cooked soft-boiled eggs and dark soy for dipping. Simple perfection.</div>
+      <div class="item-history"><strong>Origin & Story —</strong> Kaya Toast is a relic of Singapore's Hainanese coffee shop culture, dating back to the early 1900s. The word "kaya" means rich in Malay — and the jam lives up to its name: eggs, coconut milk, sugar and pandan leaf slow-cooked until glossy and fragrant. At Xao, we make our kaya from scratch every two days. It sells out almost every service, and guests often ask to buy a jar to take home.</div>
+    </div>
+
+    <div class="item" style="margin-top:7mm;">
+      <div class="item-header">
+        <span class="item-name">Matcha Daifuku Mochi <span class="veg">●</span></span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 260</span>
+      </div>
+      <div class="item-desc">Pillowy Japanese mochi dough made with ceremonial-grade matcha, wrapped around a sweet red bean or white chocolate filling. Three pieces per serving. Dusted with kinako (toasted soybean flour) and a pinch of sea salt. Cold, chewy, hauntingly good.</div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span class="footer-ornament">✦</span>Desserts · 1 of 1</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     BEVERAGES — PAGE 1: Signature Drinks
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="section-title">Beverages</div>
+    <div class="section-sub">Crafted with intention · Sipped with pleasure</div>
+    <div class="section-rule"><div class="rule-diamond"></div></div>
+
+    <div class="cat-label">Signature Cocktails & Mocktails</div>
+    <div class="cat-rule"></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Purple Fantasy</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 280</span>
+      </div>
+      <div class="item-desc">Blue pea flower tea shaken with lychee syrup, lime juice and coconut water. Poured over ice — watch it shift from indigo to violet as the citrus blooms through. Caffeine-free, visually stunning.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Crantail</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 260</span>
+      </div>
+      <div class="item-desc">Cranberry juice, hibiscus syrup, fresh lime, ginger beer and a float of grenadine. Tangy, sparkling and a brilliant shade of deep rose. Our most elegant mocktail.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Pineapple Slap</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 240</span>
+      </div>
+      <div class="item-desc">Fresh pineapple juice, chilli salt rim, tajín and sparkling water. Bright, tropical and unapologetically punchy. A sip that slaps — exactly as promised.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Vietnamese Shakerato</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 230</span>
+      </div>
+      <div class="item-desc">Inspired by Italian espresso shaken over ice, this is our Vietnamese twist — strong robusta espresso shaken hard with condensed milk and poured into a glass of crushed ice. Frothy, intense, sweet.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Hibiscus Iced Tea</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 180</span>
+      </div>
+      <div class="item-desc">Dried hibiscus flowers steeped cold overnight with cinnamon and star anise. Lightly sweetened, served over ice with a slice of orange. Tart, floral and refreshing.</div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span class="footer-ornament">✦</span>Beverages · Page 1 of 4</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     BEVERAGES — PAGE 2: Matcha & Teas
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="section-title">Beverages</div>
+    <div class="section-sub">Matcha, teas & botanical infusions</div>
+    <div class="section-rule"><div class="rule-diamond"></div></div>
+
+    <div class="cat-label">Matcha Bar</div>
+    <div class="cat-rule"></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Mango Matcha</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 270</span>
+      </div>
+      <div class="item-desc">Ceremonial-grade matcha whisked with oat milk and layered over fresh Alphonso mango purée. A collision of tropical sweetness and earthy green tea bitterness. Best drunk without stirring first.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Iced Almond Matcha</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 260</span>
+      </div>
+      <div class="item-desc">Cold-frothed almond milk poured over double-shot matcha concentrate and ice. Lightly sweetened with agave. Smooth, nutty, and deeply calming.</div>
+    </div>
+
+    <div class="cat-label" style="margin-top:5mm;">Tea & Botanicals</div>
+    <div class="cat-rule"></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Blue Pea Tea</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 160</span>
+      </div>
+      <div class="item-desc">Butterfly blue pea flowers steeped in hot water — served hot or iced. Add a squeeze of lemon to watch it transform from cobalt blue to vivid purple. Caffeine-free and rich in antioxidants.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Green Tea</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 120</span>
+      </div>
+      <div class="item-desc">Premium Japanese sencha, hot-brewed to order. Clean, grassy and delicately sweet on the finish. Served in a traditional clay pot with complimentary refills.</div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span class="footer-ornament">✦</span>Beverages · Page 2 of 4</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     BEVERAGES — PAGE 3: Coffee
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="section-title">Beverages</div>
+    <div class="section-sub">Coffee — brewed seriously</div>
+    <div class="section-rule"><div class="rule-diamond"></div></div>
+
+    <div class="cat-label">Coffee Bar</div>
+    <div class="cat-rule"></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Cappuccino</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 190</span>
+      </div>
+      <div class="item-desc">One part espresso, one part steamed milk, one part velvety microfoam. A classic done properly. Single or double shot on request. Available with oat, almond or soy milk.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Yuzu Americano</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 220</span>
+      </div>
+      <div class="item-desc">Our standout coffee — a double-shot Americano brightened with a squeeze of fresh yuzu citrus and a touch of yuzu syrup. Served hot or iced. Floral, bright, and unlike any Americano you've had before.</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Espresso Coke</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 200</span>
+      </div>
+      <div class="item-desc">A double espresso shot poured directly over a glass of ice-cold Coke. The coffee blooms through the cola in dark spirals. Sweet, bitter, carbonated perfection. Polarising, but once you try it — you're converted.</div>
+    </div>
+
+    <div class="cat-label" style="margin-top:5mm;">Classics & Refreshers</div>
+    <div class="cat-rule"></div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-name">Coke / Sprite & Ice</span>
+        <span class="item-dots"></span>
+        <span class="item-price">₹ 100</span>
+      </div>
+      <div class="item-desc">Your classic cold fizz, served properly chilled over a generous glass of ice. Sometimes that's all you need.</div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span class="footer-ornament">✦</span>Beverages · Page 3 of 4</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     BEVERAGES — PAGE 4: Drinks Index
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="section-title">Beverages</div>
+    <div class="section-sub">Quick reference — full drinks list</div>
+    <div class="section-rule"><div class="rule-diamond"></div></div>
+
+    <div class="drinks-grid">
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Purple Fantasy</div>
+        <div class="drink-desc">Blue pea, lychee, lime, coconut</div>
+        <div class="drink-price">₹ 280</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Crantail</div>
+        <div class="drink-desc">Cranberry, hibiscus, ginger beer</div>
+        <div class="drink-price">₹ 260</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Pineapple Slap</div>
+        <div class="drink-desc">Fresh pineapple, chilli salt, sparkling</div>
+        <div class="drink-price">₹ 240</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Vietnamese Shakerato</div>
+        <div class="drink-desc">Espresso, condensed milk, ice</div>
+        <div class="drink-price">₹ 230</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Hibiscus Iced Tea</div>
+        <div class="drink-desc">Hibiscus, cinnamon, star anise</div>
+        <div class="drink-price">₹ 180</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Mango Matcha</div>
+        <div class="drink-desc">Matcha, oat milk, fresh mango</div>
+        <div class="drink-price">₹ 270</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Iced Almond Matcha</div>
+        <div class="drink-desc">Matcha, almond milk, agave</div>
+        <div class="drink-price">₹ 260</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Blue Pea Tea</div>
+        <div class="drink-desc">Butterfly pea flower, hot or iced</div>
+        <div class="drink-price">₹ 160</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Cappuccino</div>
+        <div class="drink-desc">Double espresso, steamed milk, foam</div>
+        <div class="drink-price">₹ 190</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Yuzu Americano</div>
+        <div class="drink-desc">Espresso, yuzu citrus — hot or iced</div>
+        <div class="drink-price">₹ 220</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Espresso Coke</div>
+        <div class="drink-desc">Double espresso over cold Coke & ice</div>
+        <div class="drink-price">₹ 200</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;border-bottom:1px dotted rgba(201,164,65,0.2);padding-bottom:3mm;margin-bottom:3mm;">
+        <div class="drink-name">Green Tea</div>
+        <div class="drink-desc">Japanese sencha, hot-brewed</div>
+        <div class="drink-price">₹ 120</div>
+      </div>
+
+      <div class="drink-item" style="text-align:left;">
+        <div class="drink-name">Coke / Sprite & Ice</div>
+        <div class="drink-desc">Classic cold fizz</div>
+        <div class="drink-price">₹ 100</div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:8mm;text-align:center;font-size:10px;font-style:italic;opacity:0.5;color:var(--beige);">All beverages can be made without sugar on request · Milk alternatives available for all espresso drinks.</div>
+
+  </div>
+  <div class="page-footer"><span class="footer-ornament">✦</span>Beverages · Page 4 of 4</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     BACK COVER
+═══════════════════════════════════════ -->
+<div class="page cover">
+  <div class="content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240mm;gap:6mm;">
+    <div style="font-size:20px;color:var(--gold);letter-spacing:6px;">❧ ✦ ❧</div>
+    <div class="cover-name" style="font-size:28px;">Thank You</div>
+    <div class="cover-divider"></div>
+    <div style="font-family:'EB Garamond',serif;font-size:13px;font-style:italic;color:var(--beige);opacity:0.75;text-align:center;max-width:120mm;line-height:1.8;letter-spacing:0.5px;">
+      "Food is our common ground, a universal experience."<br>
+      <span style="font-size:11px;letter-spacing:2px;opacity:0.6;font-style:normal;">— James Beard</span>
+    </div>
+    <div class="cover-divider"></div>
+    <div style="font-size:10px;letter-spacing:2px;color:var(--gold);opacity:0.6;text-transform:uppercase;font-family:'Cormorant Garamond',serif;text-align:center;line-height:2;">
+      @xao.pune &nbsp;·&nbsp; Reserve your table<br>
+      Prices are inclusive of all applicable taxes
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
